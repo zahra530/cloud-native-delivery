@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-native-delivery
+  labels:
+    app.kubernetes.io/name: cloud-native-delivery
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: cloud-native-delivery
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
