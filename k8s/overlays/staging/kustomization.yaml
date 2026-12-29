@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: staging
+
+resources:
+  - ../../base
+
+commonLabels:
+  environment: staging
+
+images:
+  - name: registry.gitlab.com/zahra530/cloud-native-delivery
+    newTag: staging-latest
+
+replicas:
+  - name: cloud-native-delivery
+    count: 1
+
+patches:
+  - path: config-patch.yaml
