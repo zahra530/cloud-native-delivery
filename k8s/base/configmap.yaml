@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-native-delivery-config
+data:
+  ENVIRONMENT: base
+  APP_VERSION: unknown
